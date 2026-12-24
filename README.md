@@ -14,7 +14,7 @@
 - 深色界面，鼠标悬停卡片高亮
 - 高 DPI 适配，缩放不模糊
 
-## 运行
+## 直接运行
 
 需要 Python 3.9+（Windows 版 Python 自带 tkinter）。
 
@@ -25,16 +25,22 @@ python world_clock.py
 
 `tzdata` 用于在 Windows 上提供 IANA 时区数据库；缺少它时会退回到固定 UTC 偏移（此时夏令时不会自动切换）。
 
-## 打包成 EXE
+## 获取可执行文件
 
-```bash
-python -m pip install pyinstaller tzdata
-pyinstaller --onefile --windowed --name "世界时钟" --icon clock.ico world_clock.py
-```
+三种方式任选：
 
-产物在 `dist\世界时钟.exe`，约 8.5 MB，单文件绿色版，可拷到任意 Windows 电脑直接双击运行。
+1. **直接下载**：到仓库的 [Actions](../../actions) 页面，点最新一次构建，在页面底部 `Artifacts` 里下载 `world-clock-windows.zip`，解压即得 `世界时钟.exe`。
+2. **打 tag 自动发布**：推送 `v1.0.0` 这类标签后，工作流会把 EXE 作为 Release 附件发布，可直接在 Releases 页下载。
+3. **本地打包**：双击仓库里的 `build.bat`，或在命令行执行：
 
-也可以直接双击仓库里的 `build.bat` 一键打包。
+   ```bash
+   python -m pip install pyinstaller tzdata
+   pyinstaller --onefile --windowed --name "世界时钟" world_clock.py
+   ```
+
+   产物在 `dist\世界时钟.exe`，约 8.5 MB，单文件绿色版，拷到任意 Windows 电脑直接双击运行即可。
+
+> 如需自定义图标，把自己的 `clock.ico` 放到仓库根目录再打包，或加 `--icon clock.ico` 参数。
 
 ## 更换城市
 
@@ -51,6 +57,8 @@ CITIES = [
 ]
 ```
 
+最后一个数字是备用 UTC 偏移：万一取不到时区数据库，就用它固定显示，不会报错。
+
 IANA 时区名可以在这里查：<https://en.wikipedia.org/wiki/List_of_tz_database_time_zones>
 
 ## 自检
@@ -65,4 +73,4 @@ IANA 时区名可以在这里查：<https://en.wikipedia.org/wiki/List_of_tz_dat
 
 ## 许可
 
-MIT License
+[MIT](LICENSE)
